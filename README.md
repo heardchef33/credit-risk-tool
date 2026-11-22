@@ -96,7 +96,7 @@ FastAPI-based REST API was used to obtain the predictions of the models for the 
    - Model version
 5. Review the input summary in the expandable section
 
-### 🧪 API Testing
+### API Testing
 
 As mentioned before to access the interactive API documentation go to `https://credit-risk-tool.onrender.com/`
 
@@ -119,10 +119,6 @@ curl -X POST "https://credit-risk-tool.onrender.com/api/v1/predict" \
     }]
   }'
 ```
-
-### Invalid requests
-
-Requests are validated before they reach the model. Unknown categories (e.g. `"sub_grade": "A"`), out-of-range values (e.g. a FICO score outside 300-850), unknown or missing fields and empty batches are rejected with `422` and a message per field. Fields may be `null`: the pipeline imputes them with the training median / most frequent value.
 
 ## Running Locally
 
@@ -149,6 +145,11 @@ Both hosts sleep on their free tiers: Render after 15 minutes without traffic, S
 - **Uptime monitor** (UptimeRobot / cron-job.org) calling `https://credit-risk-tool.onrender.com/api/v1/health` every 5-10 minutes - the primary keep-alive for the API.
 - **`.github/workflows/keep-streamlit-awake.yml`** - opens the Streamlit app in a headless browser every 6 hours (and clicks the wake-up button if needed). Opening the app also wakes the API.
 - **`.github/workflows/keep-api-warm.yml`** - a backup `/health` ping every 10 minutes.
+
+### Potential Limitations and Future Work
+
+Currently based on how the frontend is structured users are able to adjust the features freely. A consequence of this is that they may be able to input unrealistic values for example, an interest rate of 20.00% and yet a loan grade of A1. This suggests that the front-end might have to be changed. 
+The model may also be heavily dependent on the loan grade itself. So further tests are needed to be done on whether the other additional features provide a significant impact. 
 
 ## Technologies and Libraries Used 
 
