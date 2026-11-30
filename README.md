@@ -26,7 +26,7 @@ This dataset contains lending loan data from Lending Club, a peer-to-peer (P2P) 
 
 The aim was to create a model that can predict whether or not a loan will likely default or be fully paid based on various factors. In this scenario, the loans that will default or be charged off is marked as the positive class (1) while those that will be fully paid were marked as (0) since we are interesting in identifying whether or not a loan will default.
 
-Since accepting a loan that will default is far worse than rejecting a loan that will be fully paid, reducing false positives is more critical
+Since accepting a loan that will default is far worse than rejecting a loan that will be fully paid, reducing false negatives is more critical
 
 ## Modeling and Development Process 
 The development of the model can be found in the `/notebooks ` folder. 
@@ -72,8 +72,6 @@ The model uses the following 10 features for predictions:
 
 The model returns both soft and hard predictions. In particular, the model returns the probability of default and also a final decision of whether the loan is charged off or fully paid and subsequently whether or not it should be rejected or accepted. 
 
-> **Note on the scores:** the model is trained with `scale_pos_weight` (cost-sensitive learning) to improve recall on defaults. This shifts the predicted probabilities upwards, so the soft output is a *risk score* for ranking applicants rather than a calibrated probability of default. Calibrating it (for example with `CalibratedClassifierCV` on held-out data) would be needed before reading it as a true default rate.
-
 ## Deployment 
 
 For deployment, the ideas from the notebook was modularised and written as python scripts. 
@@ -84,7 +82,7 @@ FastAPI-based REST API was used to obtain the predictions of the models for the 
 
 ## Accessing the Front-End and Back-End 
 
-1. Open the Streamlit app at `https://credit-risk-tool-g4qccubtezupxgueqw3y7k.streamlit.app/`. The app wakes the API in the background as soon as it opens, so there is no need to visit the API first. The interactive API documentation is at `https://credit-risk-tool.onrender.com/docs`.
+1. Open the Streamlit app at [Streamlit app](https://credit-risk-tool-g4qccubtezupxgueqw3y7k.streamlit.app/). The app wakes the API in the background as soon as it opens, so there is no need to visit the API first. The interactive API documentation is at [API docs](https://credit-risk-tool.onrender.com/docs).
 2. Fill in the loan applicant details:
    - **Credit Profile**: Interest rate, FICO score, loan grade, term
    - **Credit History**: Inquiries, open accounts, account age
@@ -165,7 +163,7 @@ Tech Stack used for Development:
 - Docker 
 - FastAPI 
 - Streamlit 
-- uv, poetry
+- uv
 - pytest
 - GitHub Actions, Playwright
 
